@@ -263,7 +263,7 @@ To move an expansion to a newer release, rebuild it. In TBv3, "New releases are 
   Whenever the default expansion evaluates a reference (a named expansion on add, or any rebuild), OCL saves the result back to the reference. A reference's stored result, and "Brought into collection by" in TBv3, then match the expansion.
 - **Removing a reference** removes its members and adds back the stored results of the collection's other references. It doesn't resolve them again. Removing an exclude reference doesn't bring back what it excluded until the expansion is rebuilt.
 - **Creating a collection version** (`POST .../collections/:collection/versions/`) copies HEAD's references and builds the new version's expansion with HEAD's expansion parameters. The `expansion` field of the request picks how:
-  - `lock`: OCL adds HEAD's locked source versions to `system-version` and carries over HEAD's value-set locks, so the new version resolves to the versions HEAD's expansion used. TBv3 calls this *Lock repo versions*.
+  - `lock`: OCL adds HEAD's locked source versions to `system-version` and carries over HEAD's value-set locks, so the new version resolves to the versions HEAD's expansion used. TBv3 calls this *Copy HEAD's parameters*.
   - `latest`: OCL evaluates every reference from scratch, so unversioned references use each repository's latest release, unless HEAD's own `system-version` names a version. TBv3 calls this *Evaluate from scratch*.
   - `none`: the version has no expansion; you can add one later.
 

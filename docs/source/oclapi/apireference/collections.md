@@ -640,6 +640,31 @@ PUT /user/collections/:collection/references/
 ]
 ```
 
+A reference can be saved but add no members to the collection version's default expansion. Its item then has `"resolved": false`, a `reason` code, the repository versions OCL looked in (`repo_versions`) and a `message`:
+```JSON
+{
+  "added": true,
+  "resolved": false,
+  "expression": "/orgs/O/sources/S/concepts/C1/",
+  "reason": "not_in_release",
+  "repo_versions": ["/orgs/O/sources/S/v1/"],
+  "message": "The reference is saved in collection Foo, but its concept is not in /orgs/O/sources/S/v1/, the release the collection uses, because it was added after that release. To include it, create a new release of /orgs/O/sources/S/ and rebuild the expansion, or refer to a version of /orgs/O/sources/S/ that has it"
+}
+```
+Use `reason` to tell the cases apart. The `message` is English text for display and can change.
+
+| `reason` | What happened |
+|---|---|
+| `not_in_release` | The reference names one concept or mapping by code, with no version, filter or value set. The concept or mapping is in the source's HEAD but not in the latest release, which is the only version the expansion evaluated it in. Create a new release and rebuild the expansion, or refer to a version that has it. OCL gives this code only when the requester can view both the release and HEAD; anyone else gets `not_found`. |
+| `filtered_by_parameters` | The reference resolved to members, but the expansion's parameters exclude all of them. |
+| `concept_version_not_found` | The reference names a concept or mapping version that no version of its source has, or that the source version it names doesn't have. |
+| `filter_not_applied` | The reference's filter names a property or operator OCL can't apply, so OCL couldn't evaluate it. |
+| `repository_not_found` | A value set the reference names couldn't be found, or its creator can't view it. |
+| `valueset_not_expanded` | A value set the reference names has no default expansion. |
+| `not_found` | Any other case: the reference resolved to no concepts or mappings in `repo_versions`. |
+
+OCL gives these items only when the collection version has a default expansion. TBv3 shows them as counts by reason, with each reference's reason next to it.
+
 
 ## Delete a reference from a collection
 ```
