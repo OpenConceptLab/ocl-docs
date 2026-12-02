@@ -301,19 +301,19 @@ OCL checks whether a collection version's default expansion resolved each reposi
 
 | State | Meaning |
 |---|---|
-| `healthy` | It has members, none of the reasons below apply, and no repository resolves to HEAD. |
-| `head_resolved` | Consistent, but at least one repository resolves to HEAD, which can still change. They are listed in `head_resolved_repositories`. |
-| `unhealthy` | It has members, and at least one reason below applies. |
+| `healthy` | It has members, none of the problems below apply, and it doesn't use any repository's HEAD. |
+| `head_resolved` | It has members and none of the problems below apply, but it uses at least one repository's HEAD, which can still change: a reference resolves to HEAD, or a reference is pinned to a concept or mapping version that HEAD holds and no release does. These repositories are listed in `head_resolved_repositories`. Once a release holds the pinned version, it no longer counts. |
+| `unhealthy` | It has members, and at least one of the problems below applies. |
 | `empty` | The expansion has no members, whatever else applies. |
 
-`health.reasons` lists each reason that applies, with a `count`:
+`health.reasons` lists each reason that applies, with a `count`. Every reason is a problem except `resource_versioned_references`, which is information only: it's listed, but doesn't change the state.
 
 | Code | What it counts |
 |---|---|
 | `inconsistent_resolution` | Repositories whose unversioned references took members from versions with no single version in common (`repositories`). |
 | `duplicate_repo_versions` | Repositories recorded at more than one version, at least one of them by an unversioned reference (`repositories`), for example a reference pinning `v1` and an unversioned reference resolving to `v2`. |
 | `locked_version_deleted` | Locked repository versions deleted since the expansion was built, including those a version created with `expansion: lock` inherited from HEAD's expansion (see [When a lock carries over](#when-a-lock-carries-over)). `versions` names those the collection's owner can view. |
-| `resource_versioned_references` | References pinned to a concept or mapping version, with or without a source version. |
+| `resource_versioned_references` | Information only: references pinned to a concept or mapping version, with or without a source version. |
 | `unresolved_references` | Entries in `unresolved_repo_versions` from references. |
 | `value_set_without_expansion` | References to a value set version that has no expansion. |
 | `system_version_unresolved` | `system-version` entries that didn't resolve. |
