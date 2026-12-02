@@ -295,9 +295,11 @@ POST /orgs/:org/collections/:collection/:collectionVersion/expansions/:expansion
 POST /users/:user/collections/:collection/:collectionVersion/expansions/:expansionID/re-evaluate/
 POST /user/collections/:collection/:collectionVersion/expansions/:expansionID/re-evaluate/
 ```
-Clears the expansion's members, its repository version lists and `unresolved_repo_versions`, then evaluates every reference again with the expansion's parameters. The version lock starts over, so references that don't name a version move to the latest release of their source or value set, or to the version the `system-version` parameter names. This is how an expansion moves off a lock on HEAD or on a retired release. Only the collection's owner, members of its owning organization and staff can rebuild an expansion. TBv3 calls this *Rebuild*.
+Clears the expansion's members, its repository version lists and `unresolved_repo_versions`, then evaluates every reference again with the expansion's parameters. The version lock starts over, so references that don't name a version move to the latest release of their source or value set, or to the version the `system-version` parameter names. This is how an expansion moves off a lock on HEAD or on a retired release. References pinned to a concept or mapping version keep that version. Only the collection's owner, members of its owning organization and staff can rebuild an expansion. TBv3 calls this *Rebuild*.
 
-The expansion of a collection version created with `expansion: lock` is the exception: a rebuild keeps the value-set versions it was created with, and its source versions are kept through its `system-version` parameter. If a version that parameter names has since been deleted, the entry is listed in `unresolved_repo_versions` and references to that source resolve to its latest release.
+The expansion of a collection version created with `expansion: lock` is the exception: a rebuild keeps the value-set versions it was created with, and its source versions are kept through its `system-version` parameter, so it keeps resolving to the versions HEAD's expansion used. If a version that parameter names has since been deleted, the entry is listed in `unresolved_repo_versions` and references to that source resolve to its latest release.
+
+A released collection version's expansion can be rebuilt too, and its members can change. The API rebuilds it without a warning; TBv3 shows a notice first.
 
 A rebuild saves each reference's new result back to the reference when the expansion is its collection version's default. To see what a rebuild would change, create a similar expansion with the same parameters and compare the two first; TBv3 offers this before *Rebuild*.
 
