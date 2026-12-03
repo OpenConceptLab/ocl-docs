@@ -2,6 +2,8 @@
 
 ## Introduction
 
+The requests on this page go to `https://fhir.openconceptlab.org`, and each one needs your API token. The [OCL FHIR overview](overview.md) says how to get your token and send it.
+
 The OCL FHIR service converts OCL's Collection into FHIR's ValueSet resource and provides ability to interact with OCL resources in FHIR format. 
 The ValueSet can be retrieved using two type of identifiers:
 1. canonical url

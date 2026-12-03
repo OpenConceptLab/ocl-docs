@@ -5,6 +5,36 @@ The **OCL-API v2.0** is an open definition for collaborative management of conce
 
 A cloud-based instance of OCL is available at <https://openconceptlab.org>.
 
+## Make your first request
+OCL's hosted API is at `https://api.openconceptlab.org`. Every request needs your API token.
+
+1. [Copy your API token](#copy-your-api-token) from your profile in the OCL TermBrowser.
+2. Paste your token into this request in place of `YOUR_API_TOKEN`, and run it in a terminal. It gets the LOINC concept `2823-3`:
+
+```
+curl -H 'Authorization: Token YOUR_API_TOKEN' \
+'https://api.openconceptlab.org/orgs/Regenstrief/sources/LOINC/concepts/2823-3/'
+```
+
+You'll see the concept in JSON. These are some of its fields:
+
+```json
+{
+    "id": "2823-3",
+    "concept_class": "LOINC",
+    "datatype": "Qn",
+    "url": "/orgs/Regenstrief/sources/LOINC/concepts/2823-3/",
+    "source": "LOINC",
+    "owner": "Regenstrief",
+    "display_name": "Potassium [Moles/volume] in Serum or Plasma",
+    "display_locale": "en"
+}
+```
+
+If the token is missing or wrong, the API refuses the request with `403 Forbidden`, and you'll see "Authentication required".
+
+OCL also has a FHIR service at `https://fhir.openconceptlab.org/fhir`, which takes the same token. See the [OCL FHIR overview](../oclfhir/overview.md).
+
 ## Technical Overview
 These slides provide a useful technical overview of OCL and will be updated regularly:
 * [OCL Technical Overview](https://docs.google.com/presentation/d/1B0N_TlhBt54JdgqLXcH_NANnhQ-H39vm1IeFnf1kOI4/pub?start=false&loop=false&delayms=3000)
@@ -15,9 +45,6 @@ These slides provide a useful technical overview of OCL and will be updated regu
 * All URL parameters are in `camelCase`
 * All URL references within JSON are relative. For example, use `/orgs/WHO/sources/ICD-10-2010/` instead of `http://api.openconceptlab.com/orgs/WHO/sources/ICD-10-2010/`
 * Use UTF-8 encoding
-
-## API Endpoint
-* `https://api.openconceptlab.org/`
 
 ## Postman API Collections
 These collections allow you to get up and running with the API within these clients.
@@ -31,9 +58,20 @@ Clients must send an authentication token as a request header with every request
 ```
 Authorization: Token 1234567890abcdeabcde1234567890abcdeabcde
 ```
-The token is specific to each API user and is 40 characters long by default.
+The token is specific to each API user and is 40 characters long by default. Anyone who has your token can use OCL as you, so keep it private.
 
-One can fetch the token by posting username and password to `https://api.openconceptlab.org/users/login/`. For example:
+### Copy your API token
+Your API token is on your profile page in the OCL TermBrowser:
+
+1. Open the [OCL TermBrowser](https://app.openconceptlab.org) and select the profile icon at the top right.
+2. Select **Sign in**, or **Sign up** if you don't have an account yet.
+3. Once you're signed in, select the profile icon again, then **My Profile**.
+4. On the left of your profile page, select **Copy API token**. You'll see "Copied token to your clipboard".
+
+### Get a token with a username and password
+This works only on an OCL instance that doesn't use single sign-on. OCL's hosted API uses single sign-on, so [copy your token](#copy-your-api-token) from your profile instead.
+
+Post your username and password to `/users/login/`. For example:
 
 **Request:**
 ```
