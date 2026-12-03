@@ -17,7 +17,7 @@ A verified repository version in OCL Online matches the publisher's official rel
 
    The publisher's license still applies. Each verified repository shows the license and the publisher's citation, and every export includes them.
 
-What OCL checks
+What is checked
 ---------------
 
 A version is verified only when it passes all six checks. These are the checks of the general process, ``ocl-verification-v1``; adaptations for a terminology are described under `Verification processes`_. The Verification section of a version's About tab lists the checks, and each one links to its description here.
