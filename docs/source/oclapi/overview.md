@@ -6,7 +6,7 @@ The **OCL-API v2.0** is an open definition for collaborative management of conce
 A cloud-based instance of OCL is available at <https://openconceptlab.org>.
 
 ## Make your first request
-OCL's hosted API is at `https://api.openconceptlab.org`. Every request needs your API token. If you host OCL yourself, use your own server's address, and a token from your own TermBrowser.
+OCL's hosted API is at `https://api.openconceptlab.org`. Every request needs your API token.
 
 1. [Copy your API token](#copy-your-api-token) from your profile in the OCL TermBrowser.
 2. Paste your token into this request in place of `YOUR_API_TOKEN`, and run it in a terminal. It gets the LOINC concept `2823-3`:
@@ -67,6 +67,8 @@ Your API token is on your profile page in the OCL TermBrowser:
 2. Select **Sign in**, or **Sign up** if you don't have an account yet.
 3. Once you're signed in, select the profile icon again, then **My Profile**.
 4. On the left of your profile page, select **Copy API token**. You'll see "Copied token to your clipboard".
+
+If you host OCL yourself, copy the token from your own TermBrowser, and send your requests to your own server's address.
 
 ### Get a token with a username and password
 This works only on an OCL instance that doesn't use single sign-on. OCL's hosted API uses single sign-on, so [copy your token](#copy-your-api-token) from your profile instead.
