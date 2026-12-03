@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The requests on this page go to `https://fhir.openconceptlab.org`, and each one needs your API token. The [OCL FHIR overview](overview.md) says how to get your token and send it.
+To read, search or run an operation on OCL's hosted FHIR service, send the request to `https://fhir.openconceptlab.org` with your API token. The [OCL FHIR overview](overview.md) says how to get your token and send it.
 
 The OCL FHIR service converts OCL's Source into FHIR's CodeSystem resource and provides ability to interact with OCL resources in FHIR format. 
 The CodeSystem can be retrieved using two type of identifiers:

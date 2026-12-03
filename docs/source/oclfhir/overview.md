@@ -1,7 +1,7 @@
 # OCL FHIR Core (beta)
 
 ## Make your first request
-OCL's FHIR service is at `https://fhir.openconceptlab.org/fhir`. Every request needs your OCL API token, except `/fhir/metadata`.
+OCL's hosted FHIR service is at `https://fhir.openconceptlab.org/fhir`. Every request needs your OCL API token, except the one for the service's capability statement, `/fhir/metadata`.
 
 1. Copy your API token from your profile in the [OCL TermBrowser](https://app.openconceptlab.org): sign in, select the profile icon at the top right, then **My Profile**, then **Copy API token**. If you don't have an account yet, see [Copy your API token](https://docs.openconceptlab.org/en/latest/oclapi/overview.html#copy-your-api-token).
 2. Paste your token into this request in place of `YOUR_API_TOKEN`, and run it in a terminal. It looks up the LOINC code `2823-3`:
@@ -28,7 +28,7 @@ You'll see a `Parameters` resource with the code's name in LOINC. It starts with
 
 If the token is missing or wrong, the service refuses the request with `403 Forbidden`, and you'll see an `OperationOutcome` that says "Authentication required".
 
-To see what the service supports, open its [capability statement](https://fhir.openconceptlab.org/fhir/metadata), which doesn't need a token. The [Swagger page](https://fhir.openconceptlab.org/swagger/) lists each request and its parameters.
+To see what the service supports, open its [capability statement](https://fhir.openconceptlab.org/fhir/metadata). The [Swagger page](https://fhir.openconceptlab.org/swagger/) lists each request and its parameters.
 
 ## What OCL supports
 OCL supports a subset of the [FHIR R4 Terminology Services specification](https://hl7.org/fhir/R4/terminology-service.html). OCL FHIR Core (beta) implementation supports the FHIR `CodeSystem`, `ValueSet` and `ConceptMap` terminology resources and their operations (`$validate-code`, `$lookup`, `$expand`, and `$translate`) in alignment with the [IHE Sharing Valuesets and Concept Maps (SVCM) Profile](https://profiles.ihe.net/ITI/SVCM/). Users may interchangeably interact with terminology resources loaded into OCL using the OCL FHIR Core API or the OCL API.
