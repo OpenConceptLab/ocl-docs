@@ -2,6 +2,8 @@
 
 ## Introduction
 
+To read, search or run an operation on OCL's hosted FHIR service, send the request to `https://fhir.openconceptlab.org` with your API token. The [OCL FHIR overview](overview.md) says how to get your token and send it.
+
 The OCL FHIR service converts OCL's Source into FHIR's ConceptMap resource and provides ability to interact with OCL resources in FHIR format. 
 The ConceptMap can be retrieved using two type of identifiers:
 1. Using Global Namespace (canonical url)
