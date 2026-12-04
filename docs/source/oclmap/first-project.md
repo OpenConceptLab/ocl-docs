@@ -29,7 +29,7 @@ The other [sample files](samples.md) cover diagnoses, procedures and medications
 2. In **Name**, replace the file's name with one you'll recognize, such as `My first lab tests`.
 3. In **Context**, say in a few words where the data comes from, such as `Routine lab tests at a general hospital`. The OCL AI Assistant reads this.
 
-**You should see** the sample's rows in a table on the left, and the project's settings on the right. Every row is **Unmapped** for now. **Input Language** says English, which is right for this sample.
+**You should see** the sample's rows in a table on the left, and the project's settings on the right. Scroll down the settings to reach the next steps. Every row is **Unmapped** for now. **Input Language** says English, which is right for this sample.
 
 <!-- Screenshot 2: the sample's rows on the left, the settings on the right -->
 
@@ -59,7 +59,7 @@ Leave **Score Configuration** as it is.
 **Field Configuration** lists the sample's columns under **Input Column**, and what each one holds under **Mapped Field**.
 
 1. Check that the **Name** column is mapped to **Name**. AutoMatch compares this column with the names in LOINC.
-2. Leave the other two columns as they are. **Code** is the lab's own code, so it isn't mapped to anything.
+2. Leave the other two columns as they are. **Code** is the lab's own code, so it isn't mapped to anything. For **Specimen**, the Mapper suggests **Property: SYSTEM**, which is LOINC's own field for the specimen.
 
 **You should see** a check mark next to **Name**. **Send to OCL AI Assistant** is on for all three columns, so the assistant can use the specimen too.
 
@@ -76,7 +76,7 @@ Click **Save & Close**, at the bottom of the settings.
 ## 8. Run AutoMatch
 
 1. Click **AutoMatch**, above the table.
-2. Check that **Retrieve candidates** and **Recommend matches with the OCL AI Assistant** are both selected.
+2. Check that **Retrieve candidates** and **Recommend matches with the OCL AI Assistant** are both selected. If the second one isn't there, your account or your Mapper doesn't have the OCL AI Assistant. You can still do every step except step 9.
 3. Click **Submit**.
 
 **You should see** the **AutoMatch** button count the time, with **Stop Processing** near the project's name. Keep the page open while it runs. The Mapper first finds the LOINC codes that could fit each row, its candidates. Then the OCL AI Assistant goes through the rows.
@@ -95,19 +95,19 @@ AutoMatch is done when the time stops and **Stop Processing** goes away.
 **You should see**:
 
 - **Assessment**: how well the assistant thinks its choice fits.
-- **Primary**: the code it recommends. For Hemoglobin, expect `718-7`, *Hemoglobin [Mass/volume] in Blood*.
+- **Primary**: the code it recommends. For Hemoglobin, expect `718-7`, the code for *Hemoglobin [Mass/volume] in Blood*. An AI's answer can vary, so read its reasons if you get another one.
 - **Alternates**: other codes it considered close.
 - Its reasons, in a few sentences.
 
-The candidates are listed below that box, each with a score for how well its name matches yours. A blue icon marks the code the assistant recommends, and an orange icon marks its alternates.
+The candidates are listed below that box, in groups from best to worst score. The score says how well a candidate's name matches yours. A blue icon marks the code the assistant recommends, and an orange icon marks its alternates.
 
 <!-- Screenshot 10: the Hemoglobin row, with the OCL AI Assistant's answer and the candidates -->
 
 ## 10. Map the row
 
-The assistant recommends, and you decide. Ask yourself whether the code is for the same test, on the same specimen, as your row.
+Before you approve a code, check that it's for the same test, on the same specimen, as your row.
 
-1. Look at **Target Code**, at the top right. If it's missing, or isn't the code you want, click **Map** next to the one you want in the list of candidates.
+1. Look at **Target Code**, at the top right. AutoMatch fills it in when a candidate fits well enough to propose. If it's missing, or isn't the code you want, click **Map** next to the one you want in the list of candidates.
 2. Click **Approve**.
 
 **You should see** the label next to **Mapping Decisions** change to **Approved**, and the count under **Approved**, above the table, go up to 1. The Mapper saves your decision within a few seconds.
@@ -119,13 +119,13 @@ That's your first mapped row: your lab's code for hemoglobin now has a LOINC cod
 
 ## Map the other rows
 
-Open each of the other rows and do the same. **Approve and Next** approves a row and opens the one below it.
+Open each of the other rows and do the same. A row that's still **Unmapped** needs you to choose: click **Map** next to the candidate you want. **Approve and Next** approves a row and opens the next one in your spreadsheet.
 
-- **If you prefer another code,** click **Map** next to it, then approve.
+- **If the assistant recommends another code than the one in Target Code,** compare the two, click **Map** next to the one you choose, then approve.
 - **If none of the candidates fits,** open the **Search** tab to look through LOINC yourself.
 - **If a row doesn't belong in your map,** choose **Exclude**, then approve.
 
-To take your work with you, close the row, click the download icon above the table and choose **Download CSV**. You get your spreadsheet back with each row's status and its code in new columns: `__row_map_status__`, `__map_concept_id__` and `__map_concept_name__`.
+To take your work with you, close the row, click the download icon above the table and choose **Download CSV**. You get your spreadsheet back with new columns. The three to look at first are `__row_map_status__`, which says whether you've approved the row, `__map_concept_id__`, its LOINC code, and `__map_concept_name__`.
 
 Your project is in the **Mapping Projects** tab of your profile whenever you want to come back to it.
 
@@ -135,6 +135,7 @@ Your project is in the **Mapping Projects** tab of your profile whenever you wan
 |---|---|
 | **Save & Close** can't be clicked | Give the project a name and upload the file (step 3). |
 | *Select a target repository version before saving.* | Choose a repository and its version (step 4). |
+| There's no **AutoMatch** button | In a narrow window it's an icon with an A, or in the menu under the three dots. |
 | *No matching algorithm is configured for this project* | Click **Configure** and add the algorithm (step 5). |
 | *None of the columns are valid for matching* | Map the column with your terms to **Name** (step 6). |
 | A row has no answer from the OCL AI Assistant | Open the row and click **OCL AI Assistant**, above its candidates. |
@@ -143,4 +144,6 @@ Your project is in the **Mapping Projects** tab of your profile whenever you wan
 
 Your file can be a CSV or Excel file. Give it one row for each term and put the column names in the first row. Only the names of your terms are required. A column that says more about each term, such as its specimen or its unit, helps the OCL AI Assistant choose.
 
-Then follow the same steps, with the repository that suits your data. The [sample files](samples.md) page suggests one for each kind of data, and the [overview](overview.md) explains every field in the project's settings.
+Then follow the same steps, with the repository that suits your data. The [sample files](samples.md) page suggests one for each kind of data. If its version doesn't support semantic search, choose **OCL Search Algorithm** in step 5.
+
+The [overview](overview.md) explains every field in the project's settings.
