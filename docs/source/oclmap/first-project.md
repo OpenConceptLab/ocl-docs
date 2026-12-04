@@ -120,9 +120,9 @@ That's your first mapped row: your lab's code for hemoglobin now has a LOINC cod
 
 ## Map the other rows
 
-Open each of the other rows and do the same. A row that's still **Unmapped** needs you to choose: click **Map** next to the candidate you want. **Approve and Next** approves a row and opens the next one in the list you're looking at.
+Open each of the other rows and do the same. A row that's still **Unmapped** needs you to choose: click **Map** next to the candidate you want. **Approve and Next** approves a row and opens the next one for you.
 
-- **If the assistant recommends another code than the one in Target Code,** compare the two, click **Map** next to the one you choose, then approve.
+- **If the assistant recommends another code than the one in Target Code,** compare the two. To keep the one in **Target Code**, approve it. To use the other, click **Map** next to it first.
 - **If a row doesn't belong in your map,** choose **Exclude**, then approve.
 
 To take your work with you, close the row, click the download icon above the table and choose **Download CSV**. You get your spreadsheet back with new columns. The three to look at first are `__row_map_status__`, which says whether you've approved the row, `__map_concept_id__`, its LOINC code, and `__map_concept_name__`.
@@ -138,7 +138,7 @@ Your project is in the **Mapping Projects** tab of your profile whenever you wan
 | There's no **AutoMatch** button | In a narrow window it's an icon with an A, or in the menu under the three dots. |
 | *No matching algorithm is configured for this project* | Click **Configure** and add the algorithm (step 5). |
 | *None of the columns are valid for matching* | Map the column with your terms to **Name** (step 6). |
-| A row has no answer from the OCL AI Assistant | Open the row and click **OCL AI Assistant**, above its candidates. |
+| A row has no answer from the OCL AI Assistant | Open the row and click **OCL AI Assistant**, above its candidates. If it has no candidates, use the **Search** tab (step 10). |
 
 ## Use your own spreadsheet
 
