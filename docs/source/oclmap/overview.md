@@ -1,15 +1,30 @@
 # OCL Mapper Overview
 
-OCL Mapper is an AI-enabled, open-source terminology mapping tool.
+OCL Mapper is an AI-enabled, open-source terminology mapping tool. It matches a spreadsheet of your own terms to the concepts of a terminology in OCL, such as LOINC, CIEL or ICD-10.
+
+You bring a list of the terms you use: lab tests, diagnoses, procedures or medications, under your own names and codes. The Mapper finds the concepts that could fit each one. You choose, and you end up with a map from your codes to the terminology's.
+
+People use it to:
+
+- exchange or report data with others who don't share their local codes;
+- prepare the mappings for a new system or a data warehouse;
+- see how well a terminology covers the terms they use;
+- gather the matching concepts in an OCL collection.
 
 ## Quick Start
 
-1. [Create a Mapper Project](https://map.openconceptlab.org/map-projects/new).
-2. **Set up the project.** Choose a **Project Owner**, enter a name, and optionally describe the data and setting in **Context**.
-3. **Upload the input.** Select a CSV, XLS, or XLSX spreadsheet with one row per local term and a header row. See [Mapper Sample Spreadsheets](samples.md) for downloadable examples.
-4. **Choose language and target.** Set the **Input Language**, then choose the target [**Source**](../oclapi/apireference/sources.md), the one with the concepts you want to map to, and select its version. This is where Mapper searches for candidate concepts.
-5. **Configure matching.** Choose one or more algorithms, map **Name** to **Name**, and map additional columns only when their values match fields the algorithms can use. See [Matching Algorithms](matching-algorithms.md) for algorithm choices and [Mapper Sample Spreadsheets](samples.md) for sample formats and target suggestions.
-6. **Save and review.** Select **Save & Close** to save the project under its owner, run AutoMatch, and review each proposed candidate before confirming your decisions. Use **Save to Collection** to save selected concepts to a collection.
+[**Your First Mapping Project**](first-project.md) takes you step by step from a sample spreadsheet to a first mapped row.
+
+If you'd rather explore by yourself, open [a new mapping project](https://map.openconceptlab.org/map-projects/new) with one of the [sample files](samples.md).
+
+## How a project works
+
+1. **Set it up.** Upload a spreadsheet with one row for each term, and choose the repository and version to map to. Choose how the Mapper searches it, and say which column holds your terms' names.
+2. **Run AutoMatch.** For each row, the Mapper finds candidates in the target repository and scores them from 0 to 100. On OCL Online, the OCL AI Assistant can then recommend one of them and explain why.
+3. **Review.** Open a row to compare its candidates, then approve a match, choose another, or exclude the row. Each row is **Unmapped**, **Proposed** or **Approved**, so you can see what's left.
+4. **Use the result.** Download your spreadsheet with each row's status and code added, or save the matched concepts to a collection in OCL.
+
+[Matching Algorithms](matching-algorithms.md) explains how candidates are found and scored, and which parts are available on OCL Online. The rest of this page explains each field in a project's settings.
 
 ## Detailed fields overview
 
@@ -38,7 +53,7 @@ OCL Mapper is an AI-enabled, open-source terminology mapping tool.
 |---|---|---|
 | **Matching Algorithm** | Selects how Mapper retrieves candidate concepts. Some options depend on the target, account, or OCL Online. | Start with one suitable algorithm. See [Matching Algorithms](matching-algorithms.html) for what each uses and when to select it. |
 | **Algorithm settings** | Many algorithms expose **Batch Size** and **Concurrent Requests**. Custom algorithms also use an ID, name, optional description, API URL, canonical URL, and sometimes an API token. Bridge algorithms use a Bridge Source URL and version. | Keep defaults unless requests time out or the service requires specific settings. Algorithm-specific options are covered on the matching page. |
-| **Score Configuration** | Sets the score thresholds for **Recommended**, **Available**, and **Not Recommended** candidates. Recommended candidates can be proposed by AutoMatch. | Defaults are 99 for Recommended and 70 for Available. Adjust them to control how conservative proposals should be. |
+| **Score Configuration** | Sets the score thresholds for **Recommended**, **Available**, and **Low Ranked** candidates. Recommended candidates can be proposed by AutoMatch. | Defaults are 99 for Recommended and 70 for Available. Adjust them to control how conservative proposals should be. |
 | **Reranker Configuration** | Where available, selects the model used to calculate unified candidate scores. | The default model is selected automatically; custom model selection is restricted to authorized users. |
 
 ### Field Configuration
@@ -58,7 +73,7 @@ Field Configuration appears after a spreadsheet is uploaded. It connects each **
 | **Mapping: Code / Mapping: List** | Existing mapping codes or lists. Select the source repository for those codes so Mapper can compare mappings correctly. |
 | **Property: Class / Property: Datatype / Property: _name_** | Concept class, datatype, or a target property exposed by the repository. Use only when your input values correspond to the target's stored values. |
 
-For useful results, map the evidence your input actually contains; leave unrelated columns unmapped. Name, codes, mappings, and properties can help retrieve candidates, but additional fields do not replace a good **Name** value or change the unified score. The [Matching Algorithms](matching-algorithms.md) page explains which fields each algorithm uses. The [sample page](samples.md) gives file-specific guidance for its downloads.
+For useful results, map the evidence your input actually contains; leave unrelated columns unmapped. Name, codes, mappings, and properties can help retrieve candidates, but additional fields do not replace a good **Name** value or change the unified score. The [Matching Algorithms](matching-algorithms.html) page explains which fields each algorithm uses. The [sample page](samples.html) gives file-specific guidance for its downloads.
 
 ### Optional or account-dependent settings
 
