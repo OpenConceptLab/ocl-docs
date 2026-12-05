@@ -53,7 +53,7 @@ OCL Servers
        - `Docs <https://docs.openconceptlab.org>`_
        - `API v2 <https://api.openconceptlab.org/>`_ 
        - `Web v2 <https://app.openconceptlab.org>`_ 
-       - `FHIR <https://fhir.openconceptlab.org>`_
+       - `FHIR <https://fhir.openconceptlab.org/fhir/>`_
    * - Staging
      - - `Web v2 <https://app.staging.openconceptlab.org>`_ 
        - `API v2 <https://api.staging.openconceptlab.org/>`_ 
@@ -127,6 +127,7 @@ OCL Online service is scalable, fault tolerant and highly-available. OCL Online 
    :caption: OCL Online
 
    oclonline/publicationplan
+   oclonline/verified-repositories
 
 .. toctree::
    :maxdepth: 2
