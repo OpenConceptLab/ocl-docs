@@ -6,9 +6,9 @@ OCL Mapper is an AI-enabled, open-source terminology mapping tool.
 
 1. [Create a Mapper Project](https://map.openconceptlab.org/map-projects/new).
 2. **Set up the project.** Choose a **Project Owner**, enter a name, and optionally describe the data and setting in **Context**.
-3. **Upload the input.** Select a CSV, XLS, or XLSX spreadsheet with one row per local term and a header row. See [Mapper Sample Files](samples.html) for downloadable examples.
-4. **Choose language and target.** Set the **Input Language**, then choose the target [**Source**](../oclapi/apireference/sources.html) or [**Collection**](../oclapi/apireference/collections.html) containing the concepts you want to map to, and select its version. This is where Mapper searches for candidate concepts.
-5. **Configure matching.** Choose one or more algorithms, map **Name** to **Name**, and map additional columns only when their values match fields the algorithms can use. See [Matching Algorithms](matching-algorithms.html) for algorithm choices and [Mapper Sample Files](samples.html) for sample formats and target suggestions.
+3. **Upload the input.** Select a CSV, XLS, or XLSX spreadsheet with one row per local term and a header row. See [Mapper Sample Spreadsheets](samples.md) for downloadable examples.
+4. **Choose language and target.** Set the **Input Language**, then choose the target [**Source**](../oclapi/apireference/sources.md), the one with the concepts you want to map to, and select its version. This is where Mapper searches for candidate concepts.
+5. **Configure matching.** Choose one or more algorithms, map **Name** to **Name**, and map additional columns only when their values match fields the algorithms can use. See [Matching Algorithms](matching-algorithms.md) for algorithm choices and [Mapper Sample Spreadsheets](samples.md) for sample formats and target suggestions.
 6. **Save and review.** Select **Save & Close** to save the project under its owner, run AutoMatch, and review each proposed candidate before confirming your decisions. Use **Save to Collection** to save selected concepts to a collection.
 
 ## Detailed fields overview
@@ -20,14 +20,14 @@ OCL Mapper is an AI-enabled, open-source terminology mapping tool.
 | **Project Owner** | Selects the user or organization workspace that owns the project. | Choose the workspace where you want to manage the project. |
 | **Name** | Names the mapping project. | Required; use a name that identifies the input or task. |
 | **Context** | Describes the data and its setting. The OCL AI Assistant uses it to tailor recommendations. | Optional. Include useful clinical or operational context when using the assistant. |
-| **Input Data** | Uploads the spreadsheet to map. CSV, XLS, and XLSX are accepted. | Use one row per local term, with a header row. See [Mapper Sample Files](samples.html) for examples. |
+| **Input Data** | Uploads the spreadsheet to map. CSV, XLS, and XLSX are accepted. | Use one row per local term, with a header row. See [Mapper Sample Spreadsheets](samples.md) for examples. |
 | **Input Language** | Sets the language of the input terms. Candidates are shown with names in this language first; it also guides which target names are sent to the OCL AI Assistant. | Choose the language actually used in the input. |
 
 ### Target and retrieval
 
 | Field | What it does | Guidance |
 |---|---|---|
-| **Target Repository** | Selects the [Source](../oclapi/apireference/sources.html) or [Collection](../oclapi/apireference/collections.html) whose concepts Mapper searches for candidates. | Choose the intended destination terminology or concept set and its version. Selecting it does not publish mapping decisions. |
+| **Target Repository** | Selects the [Source](../oclapi/apireference/sources.md) whose concepts Mapper searches for candidates. | Choose the intended destination terminology and its version. Selecting it does not publish mapping decisions. |
 | **Version** | Pins the target content version used for matching. | Required before saving. Choose the release you want to map against. |
 | **Global Locale Filter** | Restricts candidate names to selected language locales in the target. | Optional. It can improve results when input and target names use the same language, but may reduce cross-lingual matches. |
 | **Default Filter** | Applies the filter configured by the target repository, when one is available. | Keep it enabled when you want the repository's normal scope; disable it to search outside that preset. |
@@ -36,9 +36,9 @@ OCL Mapper is an AI-enabled, open-source terminology mapping tool.
 
 | Field | What it does | Guidance |
 |---|---|---|
-| **Matching Algorithm** | Selects how Mapper retrieves candidate concepts. Some options depend on the target, account, or OCL Online. | Start with one suitable algorithm. See [Matching Algorithms](matching-algorithms.html) for what each uses and when to select it. |
+| **Matching Algorithm** | Selects how Mapper retrieves candidate concepts. Some options depend on the target, account, or OCL Online. | Start with one suitable algorithm. See [Matching Algorithms](matching-algorithms.md) for what each uses and when to select it. |
 | **Algorithm settings** | Many algorithms expose **Batch Size** and **Concurrent Requests**. Custom algorithms also use an ID, name, optional description, API URL, canonical URL, and sometimes an API token. Bridge algorithms use a Bridge Source URL and version. | Keep defaults unless requests time out or the service requires specific settings. Algorithm-specific options are covered on the matching page. |
-| **Score Configuration** | Sets the score thresholds for **Recommended**, **Available**, and **Low Ranked** candidates. Recommended candidates can be proposed by AutoMatch. | Defaults are 99 for Recommended and 70 for Available. Adjust them to control how conservative proposals should be. |
+| **Score Configuration** | Sets the score thresholds for **Recommended**, **Available**, and **Not Recommended** candidates. Recommended candidates can be proposed by AutoMatch. | Defaults are 99 for Recommended and 70 for Available. Adjust them to control how conservative proposals should be. |
 | **Reranker Configuration** | Where available, selects the model used to calculate unified candidate scores. | The default model is selected automatically; custom model selection is restricted to authorized users. |
 
 ### Field Configuration
@@ -58,7 +58,7 @@ Field Configuration appears after a spreadsheet is uploaded. It connects each **
 | **Mapping: Code / Mapping: List** | Existing mapping codes or lists. Select the source repository for those codes so Mapper can compare mappings correctly. |
 | **Property: Class / Property: Datatype / Property: _name_** | Concept class, datatype, or a target property exposed by the repository. Use only when your input values correspond to the target's stored values. |
 
-For useful results, map the evidence your input actually contains; leave unrelated columns unmapped. Name, codes, mappings, and properties can help retrieve candidates, but additional fields do not replace a good **Name** value or change the unified score. The [Matching Algorithms](matching-algorithms.html) page explains which fields each algorithm uses. The [sample page](samples.html) gives file-specific guidance for its downloads.
+For useful results, map the evidence your input actually contains; leave unrelated columns unmapped. Name, codes, mappings, and properties can help retrieve candidates, but additional fields do not replace a good **Name** value or change the unified score. The [Matching Algorithms](matching-algorithms.md) page explains which fields each algorithm uses. The [sample page](samples.md) gives file-specific guidance for its downloads.
 
 ### Optional or account-dependent settings
 
