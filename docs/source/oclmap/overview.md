@@ -1,8 +1,8 @@
 # OCL Mapper Overview
 
-OCL Mapper is an AI-enabled, open-source terminology mapping tool. It matches a spreadsheet of your own terms to the concepts of a terminology in OCL, such as LOINC, CIEL or ICD-10.
+OCL Mapper is an AI-enabled, open-source terminology mapping tool.
 
-You bring a list of the terms you use: lab tests, diagnoses, procedures or medications, under your own names and codes. The Mapper finds the concepts that could fit each one. You choose, and you end up with a map from your codes to the terminology's.
+You bring a spreadsheet of the terms you use, such as lab tests, diagnoses, procedures or medications, under your own names and codes. The Mapper finds the concepts of a terminology in OCL, such as LOINC, CIEL or ICD-11, that could fit each one. You choose, and you end up with a map from your codes to the terminology's.
 
 People use it to:
 
