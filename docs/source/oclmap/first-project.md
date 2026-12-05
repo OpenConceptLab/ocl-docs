@@ -130,11 +130,11 @@ Your project is in the **Mapping Projects** tab of your profile whenever you wan
 
 | What you see | What to do |
 |---|---|
-| *Missing required field:* and the name of a field | Upload the file and give the project a name (step 3). |
+| *Missing required field:* or *Missing required fields:*, and their names | Fill in each field it names: **Project Owner** (step 2), the file and **Name** (step 3), **Repository** and **Version** (step 4). |
 | *Missing required column mapping: Name.* | Map the column with your terms to **Name** (step 6). |
 | *Select a target repository version before saving.* | Choose a repository and its version (step 4). |
 | There's no **AutoMatch** button | In a narrow window it's an icon with an A, or in the menu under the three dots. |
-| There's nothing under **Matching Algorithm**, or *No matching algorithm is configured for this project* | Click **Select an algorithm** in the project's settings, and choose **OCL Semantic Algorithm** (step 5). |
+| There's nothing under **Matching Algorithm**, or *No matching algorithm is configured for this project* | Click **Select an algorithm** in the project's settings, and choose **OCL Semantic Algorithm** (step 5). If your repository's version doesn't support semantic search, choose **OCL Search Algorithm**. |
 | A row has no answer from the OCL AI Assistant | Open the row and click **OCL AI Assistant**, above its candidates. If it has no candidates, use the **Search** tab (step 10). |
 
 ## Use your own spreadsheet
