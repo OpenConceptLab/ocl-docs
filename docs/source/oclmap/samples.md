@@ -129,7 +129,7 @@ LOINC has a code for each way a test can be measured: on which specimen, and as 
 | Baxfendy | `170819` Baxdrostat, first: the brand name found its generic |
 | Albuterol | The first two candidates are combinations. `70461` Albuterol sulfate is third |
 | Carbagen | Two wrong candidates with similar spellings, `72872` Carbomer and `72825` Carbarson. Carbagen is a brand of carbamazepine: search for that |
-| Rinvoq, Coartem | No candidates: these brand names aren't in CIEL. Search for the generic names, upadacitinib, and artemether and lumefantrine |
+| Rinvoq, Coartem | No candidates, though CIEL lists both brand names. Search for either name in the **Search** tab to find `166115` Upadacitinib and `1447` Artemether / lumefantrine |
 
 ## Mixed
 
