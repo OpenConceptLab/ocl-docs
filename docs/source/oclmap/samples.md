@@ -50,7 +50,7 @@ In ICD-11, an entry whose ID starts with `Block` groups other codes. Map to a co
 | Intussusception | Three candidates, one for each site: `DA91.0` Intussusception of small intestine first, then the appendix and the large intestine |
 | Crohn's disease | `DD70` Crohn disease, tied first with `DD70.Z` Crohn disease, unspecified site |
 | Primary malignant neopleasm of lower outer quadrant of breast | `2C6Z` Malignant neoplasms of breast, unspecified, first. The misspelling didn't matter, but the code is broader than the row |
-| Family history of breast cancer | `QC61` Family history of malignant neoplasm, tied first with `QC61.Z`, its unspecified code. The third candidate is a *personal* history code, so read each name before you choose |
+| Family history of breast cancer | `QC61` Family history of malignant neoplasm, tied first with `QC61.Z`, its unspecified code. Neither names the breast: search for `QC61.3` Family history of malignant neoplasm of breast. The third candidate is a *personal* history code, so read each name before you choose |
 | Right upper quadrant pain | Only `MD81.10` Pain localised to upper abdomen, a medium match |
 
 ## Procedures
@@ -81,7 +81,7 @@ Map these samples to **SNOMED-GPS**, from **SNOMED-International**: the SNOMED C
 | Colonoscopy with biopsy | `446745002` Colonoscopy and biopsy of colon, first |
 | Abdominal CT with contrast | `32962002` CT of abdomen with contrast, first |
 | Brain MRI | `816077007` MRI of brain, first |
-| Gastric lavage | The first candidate is a device, `470433005` Gastric lavage system. The next two are procedures |
+| Gastric lavage | The first candidate is a device, `470433005` Gastric lavage system. The next two add what the row doesn't say: with instillation of a therapeutic substance, and with water. Search for `173830003` Irrigation of stomach, which SNOMED also names Gastric lavage |
 | PA & Lat cxr | No candidates. Search for the full name, *chest X-ray, posteroanterior and lateral*, and look for `1290963007` Plain X-ray of chest, combined posteroanterior and lateral |
 | ORIF femur | Only `119190009` Femur part, which is a body part, not a procedure. Search for *open reduction and internal fixation of femur* |
 | Pelvis with frog leg view | `406451000119107` Plain X-ray of pelvis, frog leg view, second, after `715959009` Imaging of pelvis |
@@ -127,7 +127,7 @@ LOINC has a code for each way a test can be measured: on which specimen, and as 
 | Orforglipron | `170799` Orforglipron, first |
 | Prednisolone/sulfacetamide | `105218` Prednisolone / sulfacetamide, first |
 | Baxfendy | `170819` Baxdrostat, first: the brand name found its generic |
-| Albuterol | The first two candidates are combinations. `70461` Albuterol sulfate is third |
+| Albuterol | The first two candidates are combinations, and the third is `70461` Albuterol sulfate, a salt the row doesn't name. Search for `798` Salbutamol, albuterol's other name |
 | Carbagen | Two wrong candidates with similar spellings, `72872` Carbomer and `72825` Carbarson. Carbagen is a brand of carbamazepine: search for that |
 | Rinvoq, Coartem | No candidates, though CIEL lists both brand names. Search for either name in the **Search** tab to find `166115` Upadacitinib and `1447` Artemether / lumefantrine |
 
