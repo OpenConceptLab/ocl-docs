@@ -45,20 +45,20 @@ The other [sample files](samples.md) cover diagnoses, procedures and medications
 
 ## 5. Check the matching algorithm
 
-Look under **Matching Algorithm** for **OCL Semantic Algorithm**. If it isn't there yet, click **Select an algorithm** and choose it.
+Look under **Matching Algorithm**. There's nothing to choose: the Mapper selects the algorithm for you when the release supports semantic search.
 
 **You should see** a box labeled **OCL Semantic Algorithm**. It searches LOINC by meaning, so it can find a test whose name uses different words from yours. [Matching Algorithms](matching-algorithms.md) explains the others.
 
 Leave **Score Configuration** as it is.
 
-<!-- Check before merging: a new project may come with this algorithm already chosen (OpenConceptLab/ocl_online#841, not decided). The step reads right either way. Once it's decided, keep only the half that's true. -->
+<!-- Check before merging: steps 5 to 7 describe the Mapper with OpenConceptLab/ocl_online#841 (decided on Dec 5). -->
 <!-- Screenshot 5: OCL Semantic Algorithm under Matching Algorithm -->
 
 ## 6. Check the columns
 
 **Field Configuration** lists the sample's columns under **Input Column**, and what each one holds under **Mapped Field**.
 
-1. Check that the **Name** column is mapped to **Name**. AutoMatch compares this column with the names in LOINC.
+1. Check that the **Name** column is mapped to **Name**. Every project needs this one: AutoMatch compares it with the names in LOINC.
 2. Leave the other two columns as they are. **Code** is the lab's own code, so it isn't mapped to anything. For **Specimen**, the Mapper suggests **Property: SYSTEM**, which is LOINC's own field for the specimen.
 
 **You should see** a check mark next to **Name**. If you have the OCL AI Assistant, **Send to OCL AI Assistant** is on for all three columns, so it can use the specimen too.
@@ -69,7 +69,7 @@ Leave **Score Configuration** as it is.
 
 Click **Save & Close**, at the bottom of the settings.
 
-**You should see** the message **Successfully Saved.** The settings close, and the table fills the page. To open the settings again, click the gear above the table.
+**You should see** the message **Successfully Saved.** If something is missing, the message says what it is, and the settings stay open. Once the project is saved, the settings close, and the table fills the page. To open the settings again, click the gear above the table.
 
 <!-- Screenshot 7: the saved project -->
 
@@ -133,11 +133,11 @@ Your project is in the **Mapping Projects** tab of your profile whenever you wan
 
 | What you see | What to do |
 |---|---|
-| **Save & Close** can't be clicked | Give the project a name and upload the file (step 3). |
+| *Missing required field:* and the name of a field | Upload the file and give the project a name (step 3). |
+| *Missing required column mapping: Name.* | Map the column with your terms to **Name** (step 6). |
 | *Select a target repository version before saving.* | Choose a repository and its version (step 4). |
 | There's no **AutoMatch** button | In a narrow window it's an icon with an A, or in the menu under the three dots. |
-| *No matching algorithm is configured for this project* | Click **Configure** and add the algorithm (step 5). |
-| *None of the columns are valid for matching* | Map the column with your terms to **Name** (step 6). |
+| There's nothing under **Matching Algorithm**, or *No matching algorithm is configured for this project* | Click **Select an algorithm** in the project's settings, and choose **OCL Semantic Algorithm** (step 5). |
 | A row has no answer from the OCL AI Assistant | Open the row and click **OCL AI Assistant**, above its candidates. If it has no candidates, use the **Search** tab (step 10). |
 
 ## Use your own spreadsheet
