@@ -15,7 +15,7 @@ People use it to:
 
 [**Your First Mapping Project**](first-project.md) takes you step by step from a sample spreadsheet to a first mapped row.
 
-If you'd rather explore by yourself, open [a new mapping project](https://map.openconceptlab.org/map-projects/new) with one of the [sample files](samples.md).
+If you'd rather explore by yourself, open [a new mapping project](https://map.openconceptlab.org/map-projects/new) with one of the [sample spreadsheets](samples.md).
 
 ## How a project works
 
@@ -51,9 +51,9 @@ If you'd rather explore by yourself, open [a new mapping project](https://map.op
 
 | Field | What it does | Guidance |
 |---|---|---|
-| **Matching Algorithm** | Selects how Mapper retrieves candidate concepts. Some options depend on the target, account, or OCL Online. | Start with one suitable algorithm. See [Matching Algorithms](matching-algorithms.html) for what each uses and when to select it. |
+| **Matching Algorithm** | Selects how Mapper retrieves candidate concepts. Some options depend on the target, account, or OCL Online. | Start with one suitable algorithm. See [Matching Algorithms](matching-algorithms.md) for what each uses and when to select it. |
 | **Algorithm settings** | Many algorithms expose **Batch Size** and **Concurrent Requests**. Custom algorithms also use an ID, name, optional description, API URL, canonical URL, and sometimes an API token. Bridge algorithms use a Bridge Source URL and version. | Keep defaults unless requests time out or the service requires specific settings. Algorithm-specific options are covered on the matching page. |
-| **Score Configuration** | Sets the score thresholds for **Recommended**, **Available**, and **Low Ranked** candidates. Recommended candidates can be proposed by AutoMatch. | Defaults are 99 for Recommended and 70 for Available. Adjust them to control how conservative proposals should be. |
+| **Score Configuration** | Sets the score thresholds for **Recommended**, **Available**, and **Not Recommended** candidates. Recommended candidates can be proposed by AutoMatch. | Defaults are 99 for Recommended and 70 for Available. Adjust them to control how conservative proposals should be. |
 | **Reranker Configuration** | Where available, selects the model used to calculate unified candidate scores. | The default model is selected automatically; custom model selection is restricted to authorized users. |
 
 ### Field Configuration
@@ -66,14 +66,14 @@ Field Configuration appears after a spreadsheet is uploaded. It connects each **
 | **Mapped Field** | Tells Mapper what the column contains. Suggestions are a starting point and can be changed. |
 | **Show** | Controls whether the column is displayed. Hidden columns are also excluded from matching requests. |
 | **Send to OCL AI Assistant** | Controls whether that column is included in AI Assistant recommendations, when available. It does not change the fields sent to matching algorithms. |
-| **Name** | The main local term to match. Keep this mapped whenever the input has a usable term name. |
+| **Name** | The main local term to match. Required: a project can't be saved until one column is mapped to **Name**. |
 | **Synonyms** | Alternative names for the same local term. Include them when the input provides useful variants. |
 | **ID** | An identifier to search against target concept IDs. Use it only when the code is meaningful in the selected target. |
 | **Description** | Additional descriptive text that may help retrieve candidates. |
 | **Mapping: Code / Mapping: List** | Existing mapping codes or lists. Select the source repository for those codes so Mapper can compare mappings correctly. |
 | **Property: Class / Property: Datatype / Property: _name_** | Concept class, datatype, or a target property exposed by the repository. Use only when your input values correspond to the target's stored values. |
 
-For useful results, map the evidence your input actually contains; leave unrelated columns unmapped. Name, codes, mappings, and properties can help retrieve candidates, but additional fields do not replace a good **Name** value or change the unified score. The [Matching Algorithms](matching-algorithms.html) page explains which fields each algorithm uses. The [sample page](samples.html) gives file-specific guidance for its downloads.
+For useful results, map the evidence your input actually contains; leave unrelated columns unmapped. Name, codes, mappings, and properties can help retrieve candidates, but additional fields do not replace a good **Name** value or change the unified score. The [Matching Algorithms](matching-algorithms.md) page explains which fields each algorithm uses. The [sample page](samples.md) gives file-specific guidance for its downloads.
 
 ### Optional or account-dependent settings
 

@@ -10,9 +10,7 @@ Download [mapper_sample_lab_tests.csv](../mapper_sample_lab_tests.csv).
 
 **You should see** a small file in your downloads. It has one row for each lab test, and three columns: **Code**, the lab's own code for the test, **Name** and **Specimen**. This guide follows the row for Hemoglobin.
 
-The other [sample files](samples.md) cover diagnoses, procedures and medications.
-
-<!-- Check before merging: the download and the samples page come with OpenConceptLab/ocl-docs#80, and the sample must keep its Hemoglobin row (OpenConceptLab/ocl_issues#2955). -->
+The other [sample spreadsheets](samples.md) cover diagnoses, procedures, imaging, medications and a mix of these.
 
 ## 2. Open a new project
 
@@ -51,7 +49,7 @@ Look under **Matching Algorithm**. There's nothing to choose: the Mapper selects
 
 Leave **Score Configuration** as it is.
 
-<!-- Check before merging: steps 5 to 7 describe the Mapper with OpenConceptLab/ocl_online#841 (decided on Dec 5). -->
+<!-- Steps 5 to 7 describe the Mapper from OpenConceptLab/ocl_online#841 on: merge once that's released. -->
 <!-- Screenshot 5: OCL Semantic Algorithm under Matching Algorithm -->
 
 ## 6. Check the columns
@@ -115,7 +113,6 @@ Before you approve a code, check that it's for the same test, on the same specim
 
 That's your first mapped row: your lab's code for hemoglobin now has a LOINC code.
 
-<!-- Check before merging: AutoMatch proposes the candidate with the highest score today, and the assistant's recommendation after OpenConceptLab/ocl_issues#2908. The step reads right either way. -->
 <!-- Screenshot 11: the Hemoglobin row, approved -->
 
 ## Map the other rows
@@ -144,6 +141,6 @@ Your project is in the **Mapping Projects** tab of your profile whenever you wan
 
 Your file can be a CSV or Excel file. Give it one row for each term and put the column names in the first row. Only the names of your terms are required. A column that says more about each term, such as its specimen or its unit, helps the OCL AI Assistant choose.
 
-Then follow the same steps, with the repository that suits your data. The [sample files](samples.md) page suggests one for each kind of data. If its version doesn't support semantic search, choose **OCL Search Algorithm** in step 5.
+Then follow the same steps, with the repository that suits your data. The [sample spreadsheets](samples.md) page suggests one for each kind of data. If its version doesn't support semantic search, choose **OCL Search Algorithm** in step 5.
 
 The [overview](overview.md) explains every field in the project's settings.

@@ -93,7 +93,7 @@ Map these samples to **LOINC**, from **Regenstrief**. We checked them against LO
 
 ### Guided lab tests
 
-[mapper_sample_lab_tests.csv](../mapper_sample_lab_tests.csv): three lab tests, with a **Specimen** column.
+[mapper_sample_lab_tests.csv](../mapper_sample_lab_tests.csv): three lab tests, with a **Specimen** column. [Your First Mapping Project](first-project.md) follows this sample step by step.
 
 For **Specimen**, the Mapper suggests **Property: SYSTEM**, LOINC's own field for the specimen. Leave that as it is.
 
