@@ -20,14 +20,14 @@ OCL Mapper is an AI-enabled, open-source terminology mapping tool.
 | **Project Owner** | Selects the user or organization workspace that owns the project. | Choose the workspace where you want to manage the project. |
 | **Name** | Names the mapping project. | Required; use a name that identifies the input or task. |
 | **Context** | Describes the data and its setting. The OCL AI Assistant uses it to tailor recommendations. | Optional. Include useful clinical or operational context when using the assistant. |
-| **Input Data** | Uploads the spreadsheet to map. CSV, XLS, and XLSX are accepted. | Use one row per local term, with a header row. See [Mapper Sample Spreadsheets](samples.md) for examples. |
+| **Input Data** | Uploads the spreadsheet to map. CSV, XLS, and XLSX are accepted. | Use one row per local term, with a header row. See [Mapper Sample Spreadsheets](samples.html) for examples. |
 | **Input Language** | Sets the language of the input terms. Candidates are shown with names in this language first; it also guides which target names are sent to the OCL AI Assistant. | Choose the language actually used in the input. |
 
 ### Target and retrieval
 
 | Field | What it does | Guidance |
 |---|---|---|
-| **Target Repository** | Selects the [Source](../oclapi/apireference/sources.md) whose concepts Mapper searches for candidates. | Choose the intended destination terminology and its version. Selecting it does not publish mapping decisions. |
+| **Target Repository** | Selects the [Source](../oclapi/apireference/sources.html) whose concepts Mapper searches for candidates. | Choose the intended destination terminology and its version. Selecting it does not publish mapping decisions. |
 | **Version** | Pins the target content version used for matching. | Required before saving. Choose the release you want to map against. |
 | **Global Locale Filter** | Restricts candidate names to selected language locales in the target. | Optional. It can improve results when input and target names use the same language, but may reduce cross-lingual matches. |
 | **Default Filter** | Applies the filter configured by the target repository, when one is available. | Keep it enabled when you want the repository's normal scope; disable it to search outside that preset. |
@@ -36,7 +36,7 @@ OCL Mapper is an AI-enabled, open-source terminology mapping tool.
 
 | Field | What it does | Guidance |
 |---|---|---|
-| **Matching Algorithm** | Selects how Mapper retrieves candidate concepts. Some options depend on the target, account, or OCL Online. | Start with one suitable algorithm. See [Matching Algorithms](matching-algorithms.md) for what each uses and when to select it. |
+| **Matching Algorithm** | Selects how Mapper retrieves candidate concepts. Some options depend on the target, account, or OCL Online. | Start with one suitable algorithm. See [Matching Algorithms](matching-algorithms.html) for what each uses and when to select it. |
 | **Algorithm settings** | Many algorithms expose **Batch Size** and **Concurrent Requests**. Custom algorithms also use an ID, name, optional description, API URL, canonical URL, and sometimes an API token. Bridge algorithms use a Bridge Source URL and version. | Keep defaults unless requests time out or the service requires specific settings. Algorithm-specific options are covered on the matching page. |
 | **Score Configuration** | Sets the score thresholds for **Recommended**, **Available**, and **Not Recommended** candidates. Recommended candidates can be proposed by AutoMatch. | Defaults are 99 for Recommended and 70 for Available. Adjust them to control how conservative proposals should be. |
 | **Reranker Configuration** | Where available, selects the model used to calculate unified candidate scores. | The default model is selected automatically; custom model selection is restricted to authorized users. |
