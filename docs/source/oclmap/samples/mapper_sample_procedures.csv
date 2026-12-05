@@ -1,11 +1,9 @@
 Code,Name
-161768,Appendectomy
-1171,Cesarean section
-1063,Blood transfusion
-159837,Hysterectomy
-161803,Circumcision
-161726,Insertion of pleural tube drain
-161865,Extraction of cataract
-170373,Biopsy
-1766,Nasogastric tube placement
-162908,Laparoscopic appendectomy
+APPX,Appendectomy
+CSEC,Cesarean section
+TRANSF,Blood transfusion
+HYST,Hysterectomy
+CIRC,Circumcision
+PLDRAIN,Insertion of pleural tube drain
+CATEX,Extraction of cataract
+NGT,Nasogastric tube placement
