@@ -10,7 +10,7 @@ A verified repository version in OCL Online matches the publisher's official rel
        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5zm6 9.09c0 4-2.55 7.7-6 8.83-3.45-1.13-6-4.82-6-8.83V6.31l6-2.12 6 2.12zm-9.18-.5L7.4 12l3.54 3.54 5.66-5.66-1.41-1.41-4.24 4.24z"></path></svg>
        Verified
      </span>
-     <p>Look for this chip next to a version's name, in the repository header, in search results and on an organization's pinned repositories. Select it to see what was checked.</p>
+     <p>Look for this chip next to a version's name, in a repository's version menu and on its Versions tab. Select it to see what was checked.</p>
    </div>
 
 .. note::
@@ -101,13 +101,8 @@ Verified is a statement about one released version of a repository.
 * **It's OCL's check.** It isn't an endorsement by the publisher, and it isn't a judgment of the terminology's quality. The publisher didn't load or verify the version; OCL maintains it. A version without the chip isn't necessarily of lower quality.
 * **It covers one version.** Other versions of the repository are covered only when they show the chip themselves. HEAD never does.
 * **It doesn't track newer releases.** For the publisher's latest release, check its website.
-* **Copies made by others aren't verified,** even when they share a name. Search shows the verified version first.
+* **Copies made by others aren't verified,** even when they share a name.
 * **Publishers' own repositories don't need it.** The chip is for terminologies published by another organization and maintained by OCL. When a publisher maintains its terminology in OCL itself, as CIEL does, its repository is already the official source.
-
-Finding verified repositories
------------------------------
-
-In repository search, verified repositories come first among the results that match, and the Verification filter shows only them. A repository counts as verified when its latest released version is verified. In concept search, a concept from a verified version shows a small Verified mark inside its version and ranks a little higher than copies of the same code.
 
 Verification details
 --------------------
