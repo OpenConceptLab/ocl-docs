@@ -311,7 +311,7 @@ OCL checks whether a collection version's default expansion resolved each reposi
 | Code | What it counts |
 |---|---|
 | `inconsistent_resolution` | Repositories whose unversioned references took members from versions with no single version in common (`repositories`). |
-| `duplicate_repo_versions` | Repositories recorded at more than one version, at least one of them by an unversioned reference (`repositories`), for example a reference pinning `v1` and an unversioned reference resolving to `v2`. |
+| `duplicate_repo_versions` | Repositories for which OCL itself chose two or more versions, because unversioned references resolved to different ones (`repositories`). Versions that references name don't count. |
 | `locked_version_deleted` | Locked repository versions deleted since the expansion was built, including those a version created with `expansion: lock` inherited from HEAD's expansion (see [When a lock carries over](#when-a-lock-carries-over)). `versions` names those the collection's owner can view. |
 | `resource_versioned_references` | Information only: references pinned to a concept or mapping version, with or without a source version. |
 | `unresolved_references` | Entries in `unresolved_repo_versions` from references. |
@@ -320,10 +320,10 @@ OCL checks whether a collection version's default expansion resolved each reposi
 | `unreleased_versions` | Members from a repository version that isn't released. |
 | `interim_resource_versions` | Members that are replaced concept or mapping versions, in neither a release nor HEAD. |
 | `version_mismatches` | Members held by another version than the one their reference resolved to. `head_concept` and `head_mapping` count the HEAD concepts and mappings among them. |
-| `ambiguous_members` | Members that different references judge differently. |
+| `ambiguous_members` | Members that different references judge differently. An expansion keeps a mapping once, in its newest version, so a reference that names an older release doesn't disagree about a mapping that changed since. |
 | `unattributed_members` | Members that no reference accounts for. |
 
-`health.members` counts the concepts and mappings by class, and `multiple_named_versions` lists repositories that references name at more than one version on purpose; that alone doesn't make an expansion unhealthy.
+`health.members` counts the concepts and mappings by class, and `multiple_named_versions` lists repositories recorded at more than one version because references name them on purpose, with at most one version that OCL chose beside them; that alone doesn't make an expansion unhealthy.
 
 `health_is_current` is `true` when the stored health matches the expansion's members. It is `false` when something changed and a recheck is queued, and `null` when it's out of date and nothing is queued; the nightly recheck picks those up. `health` is `null` until it has been computed. OCL computes health only for a collection version's default expansion. `?includeHealth=true` on any expansion's concepts or mappings list adds each member's `health`, worked out for that page: its `class` and the `references` it's attributed to. TBv3 shows the state as a badge on the collection's Versions tab, with the reasons in the expansion's details.
 
