@@ -279,7 +279,7 @@ To move an expansion to a newer release, rebuild it. In TBv3, "New releases are 
 | `evaluated_source_versions` | Source versions OCL picked for unversioned references (see [When a lock carries over](#when-a-lock-carries-over)). |
 | `explicit_collection_versions` | Collection versions named by `valueset` URLs that include a version (`url|v1` or `.../collections/MyValueSet/v1/`). |
 | `evaluated_collection_versions` | Collection versions resolved for `valueset` URLs without a version. |
-| `unresolved_repo_versions` | Repositories OCL couldn't resolve, each with a `url` and a `type`: `reference.system`, `reference.valueset`, `reference.resource_version` (a reference pinned to a concept or mapping version that the source version it resolved to doesn't hold, with or without a named source version) or `expansion.parameters.system-version`. It holds the entries from the latest evaluation that had any, and a rebuild clears it. |
+| `unresolved_repo_versions` | Repositories OCL couldn't resolve, each with a `url` and a `type`: `reference.system`, `reference.valueset`, `reference.resource_version` (a reference pinned to a concept or mapping version that the source version it resolved to doesn't hold, with or without a named source version), `reference.filter` (a reference whose filter names a property or operator OCL can't apply; its `url` is the reference's expression and `filter` lists what OCL couldn't apply) or `expansion.parameters.system-version`. It holds the entries from the latest evaluation that had any, and a rebuild clears it. |
 
 A version appears in both source lists when some references name it and unversioned references resolve to it as well. For example, if one reference pins `v2` and an unversioned reference resolves to the latest release, also `v2`, then `v2` is in `explicit_source_versions` and `evaluated_source_versions`.
 
@@ -314,13 +314,14 @@ OCL checks whether a collection version's default expansion resolved each reposi
 | `duplicate_repo_versions` | Repositories for which OCL itself chose two or more versions, because unversioned references resolved to different ones (`repositories`). Versions that references name don't count. |
 | `locked_version_deleted` | Locked repository versions deleted since the expansion was built, including those a version created with `expansion: lock` inherited from HEAD's expansion (see [When a lock carries over](#when-a-lock-carries-over)). `versions` names those the collection's owner can view. |
 | `resource_versioned_references` | Information only: references pinned to a concept or mapping version, with or without a source version. |
-| `unresolved_references` | Entries in `unresolved_repo_versions` from references. |
+| `unresolved_references` | Entries in `unresolved_repo_versions` from references, other than those `filter_not_applied` and `value_set_without_expansion` count. |
+| `filter_not_applied` | References whose filter names a property or operator OCL can't apply, so OCL couldn't evaluate them: the `reference.filter` entries in `unresolved_repo_versions`. |
 | `value_set_without_expansion` | References to a value set version that has no expansion. |
 | `system_version_unresolved` | `system-version` entries that didn't resolve. |
 | `unreleased_versions` | Members from a repository version that isn't released. |
 | `interim_resource_versions` | Members that are replaced concept or mapping versions, in neither a release nor HEAD. |
 | `version_mismatches` | Members held by another version than the one their reference resolved to. `head_concept` and `head_mapping` count the HEAD concepts and mappings among them. |
-| `ambiguous_members` | Members that different references judge differently. An expansion keeps a mapping once, in its newest version, so a reference that names an older release doesn't disagree about a mapping that changed since. |
+| `ambiguous_members` | Members that different references judge differently. An expansion keeps a mapping once, in its newest version, so a reference that names an older release doesn't disagree about a mapping that changed since. `head_concept` and `head_mapping` count the HEAD concepts and mappings among them. |
 | `unattributed_members` | Members that no reference accounts for. |
 
 `health.members` counts the concepts and mappings by class, and `multiple_named_versions` lists repositories recorded at more than one version because references name them on purpose, with at most one version that OCL chose beside them; that alone doesn't make an expansion unhealthy.
