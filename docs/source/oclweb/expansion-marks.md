@@ -15,7 +15,7 @@ Open a collection and choose the **Versions + Expansions** tab. A version's defa
 
 **On HEAD, follow the mark's action.**
 
-[action: after Dec 16]
+Where the action is **New Expansion…**, OCL makes a new expansion from the version's references, beside the one you have. Choose **Compare** to see what would change. If you like it, choose **Set as default**. Nothing changes until you do. Where the action is **Open References**, correct or remove the reference there.
 
 **On a released version, there's nothing to do.** It stays as it is. Fix HEAD, and the next version you create starts clean.
 
