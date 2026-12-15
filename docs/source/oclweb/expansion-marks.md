@@ -6,13 +6,13 @@ An expansion is made from its parameters and your collection version's reference
 
 ## Where to find marks
 
-Open a collection and choose the **Versions + Expansions** tab. Each expansion can carry one mark, beside its name. Open it to see what it says and what you can do. **Details** in the same window shows the rest: the numbers behind the mark, when OCL checked, and the expansion's parameters.
+Open a collection and choose the **Versions + Expansions** tab. A version's default expansion can carry one mark, under **Status**. Open it to see what it says and what you can do. For the rest (the numbers behind the mark, when OCL checked, and the expansion's parameters), choose **Details** from the expansion's three-dot menu.
 
 - **Orange** marks are worth a look.
 - **Grey** marks are good to know. There's nothing to fix.
-- An expansion with no mark has nothing OCL wants to tell you.
+- A default expansion with no mark has nothing OCL wants to tell you.
 
-If you can edit the collection, an orange mark offers an action. Anyone else sees what the mark says.
+If you can edit the collection, an orange mark offers an action where there is one. Anyone else sees what the mark says.
 
 ## What to do about an orange mark
 
@@ -22,7 +22,7 @@ If you can edit the collection, an orange mark offers an action. Anyone else see
 
 **On a released version, there's nothing to do.** It stays as it is. Fix HEAD, and the next version you create starts clean.
 
-**On another version that isn't released,** fix HEAD first, then create the version again.
+**On a version that isn't released,** a mark that points to a reference or to the expansion's parameters has its action there. For the others, fix HEAD before you create the next version.
 
 ## Orange marks
 
@@ -36,7 +36,7 @@ If you can edit the collection, an orange mark offers an action. Anyone else see
 
 ### Value set has no expansion
 
-*"1 reference points to a value set with no expansion."* OCL can't use the value set until it has an expansion. Give it one, or replace the reference, in **References**.
+*"1 reference points to a value set with no expansion."* OCL can't use the value set until it has an expansion. Give the value set a default expansion if you can edit it, or replace the reference in your collection's **References**.
 
 ### Version parameter not found
 
@@ -62,7 +62,7 @@ If you can edit the collection, an orange mark offers an action. Anyone else see
 
 ### Resource-versioned references
 
-*"128 resource-versioned references are deprecated."* A reference that names one exact version of a concept or mapping still works. We strongly recommend an unversioned reference instead (most cases), or a repo-versioned one (some cases). Open **References** to change them.
+*"128 resource-versioned references are deprecated."* A reference that names one exact version of a concept or mapping still works. We strongly recommend an unversioned reference instead (most cases), or a repo-versioned one (some cases). Open **References** on HEAD to change them. Released versions stay as they are.
 
 ### No members
 
