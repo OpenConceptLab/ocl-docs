@@ -6,13 +6,10 @@ An expansion is made from its parameters and your collection version's reference
 
 ## Where to find marks
 
-Open a collection and choose the **Versions + Expansions** tab. A version's default expansion can carry one mark, under **Status**. Open it to see what it says and what you can do. For the rest (the numbers behind the mark, when OCL checked, and the expansion's parameters), choose **Details** from the expansion's three-dot menu.
+Open a collection and choose the **Versions + Expansions** tab. A version's default expansion can carry one mark, under **Status**. Open it to see what it says and, if you can edit the collection, what you can do. For the rest (the numbers behind the mark, when OCL checked, and the expansion's parameters), choose **Details** from the expansion's three-dot menu.
 
 - **Orange** marks are worth a look.
 - **Grey** marks are good to know. There's nothing to fix.
-- A default expansion with no mark has nothing OCL wants to tell you.
-
-If you can edit the collection, an orange mark offers an action where there is one. Anyone else sees what the mark says.
 
 ## What to do about an orange mark
 
@@ -48,7 +45,7 @@ If you can edit the collection, an orange mark offers an action where there is o
 
 ### Mixed versions of a source
 
-*"This expansion uses 3 versions of CIEL."* References added at different times each took the newest release of that day, so the expansion draws on several releases of one source. A new expansion with one release of that source brings them together. Compare it with the current expansion before you set it as default.
+*"This expansion uses 3 versions of CIEL."* References added at different times each took the newest release of that day, so the expansion draws on several releases of one source. A new expansion with one release of that source brings them together.
 
 ### Unreleased content
 
@@ -58,7 +55,7 @@ If you can edit the collection, an orange mark offers an action where there is o
 
 ### Uses HEAD
 
-*"This expansion takes CIEL from HEAD, not from a release."* HEAD can still change, so the expansion can differ from one day to the next. Nothing to fix.
+*"This expansion takes CIEL from HEAD, not from a release."* HEAD can still change, so the expansion can differ from one day to the next.
 
 ### Resource-versioned references
 
@@ -66,12 +63,8 @@ If you can edit the collection, an orange mark offers an action where there is o
 
 ### No members
 
-*"This expansion has no members."* Nothing to fix.
+*"This expansion has no members."*
 
 ### Checking health
 
 *"OCL is checking this expansion."* The result will show here.
-
-## Questions
-
-Write to the OCL team. We're glad to look at a collection with you.
