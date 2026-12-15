@@ -43,10 +43,6 @@ Open a collection and choose the **Versions + Expansions** tab. A version's defa
 
 *"This expansion relies on a deleted version of CIEL."* A new expansion can use the latest released version instead.
 
-### Mixed versions of a source
-
-*"This expansion uses 3 versions of CIEL."* References added at different times each took the newest release of that day, so the expansion draws on several releases of one source. A new expansion with one release of that source brings them together.
-
 ### Unreleased content
 
 *"8 concepts come from a version that isn't released."* A new expansion can use the newest release instead. If a reference names the unreleased version, the mark says so: release that version, or change the reference.
