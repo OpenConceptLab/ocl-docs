@@ -100,6 +100,7 @@ OCL Online service is scalable, fault tolerant and highly-available. OCL Online 
    :caption: OCL TermBrowser
    
    oclweb/global-search
+   oclweb/expansion-marks
    oclweb/configuringtermbrowser
    oclweb/updatingCoreTableValues
    oclweb/FHIRconnectors
